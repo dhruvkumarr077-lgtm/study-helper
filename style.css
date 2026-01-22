@@ -1,0 +1,206 @@
+:root {
+  --bg: #15141a;
+  --card-bg: #1a1723;
+  --shadow: 0 6px 28px rgba(30, 22, 60, 0.16);
+  --radius: 18px;
+  --text: #e5e5e9;
+  --header: #fa3447;
+  --accent: #fa3447;
+  --neon-red: #fa3447;
+  --neon-red-glow: 0 0 18px #fa3447b0;
+  --mild: #96a1be;
+  --muted: #2e293c;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header, footer {
+  background: var(--muted);
+  color: var(--accent);
+  text-align: center;
+  padding: 1.25rem 0;
+  letter-spacing: 1.5px;
+  box-shadow: var(--shadow);
+}
+header h1 {
+  margin: 0.3em 0 0.07em 0;
+  font-size: 2.25em;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: var(--neon-red-glow);
+}
+header p { margin: 0; opacity: 0.85;}
+main {
+  max-width: 1440px;
+  margin: 2.1em auto 0 auto;
+  padding: 0 1.1em;
+}
+
+/* New container for two rows */
+.dashboard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+
+/* Grid for each row: 3 columns on desktop */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2em;
+}
+
+/* Responsive: single column on narrow widths */
+@media (max-width: 1050px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 1.5em 1.2em 1em 1.2em;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  min-width: 310px;
+  min-height: 260px;
+  transition: transform .14s;
+  border-top: 3.5px solid var(--muted);
+}
+.card:hover {
+  transform: scale(1.022);
+  border-top: 3.5px solid var(--accent);
+  box-shadow: 0 0 16px #fa3447b7;
+}
+.card h2 {
+  color: var(--neon-red);
+  margin: 0 0 0.6em 0;
+  font-size: 1.19em;
+  text-shadow: 0 0 6px #fa3447a9;
+  font-weight: 700;
+}
+
+.timer-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.timer-circle {
+  background: linear-gradient(125deg, #2f2439 50%, var(--accent) 120%);
+  border-radius: 50%;
+  width: 145px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.77em;
+  color: #f8f8fc;
+  border: 7px solid var(--accent);
+  margin-bottom: 1.1em;
+  box-shadow: 0 0 20px #fa3447a1,  0 7px 35px #1c0724da;
+}
+.pomodoro-buttons {
+  display: flex;
+  gap: 1.1em;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.49em 1.18em;
+  font-size: 1.08em;
+  font-weight: 500;
+  box-shadow: 0 2px 18px #fa34474a;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background .2s, transform .1s, color .18s;
+  outline: none;
+  border-bottom: 2.5px solid #840f1e;
+}
+button:hover {
+  background: #e92336;
+  color: #fff;
+  transform: scale(1.045);
+}
+
+/* Neon accent card */
+.neon-accent {
+  border: none;
+  box-shadow: 0 0 0 2px var(--neon-red),0 0 20px 4px #fa3447a9,0 2px 32px #fa34477c;
+  background: #201823;
+}
+
+input[type="text"], input[type="date"], select {
+  border: 1.5px solid #6c3039;
+  padding: 0.6em 1em;
+  margin: 0.3em 0 0.7em 0;
+  border-radius: 10px;
+  font-size: 1em;
+  background: #191524;
+  color: #eee;
+  transition: border .2s;
+}
+input:focus, select:focus {
+  border: 1.8px solid var(--accent);
+  outline: none;
+}
+.youtube-music iframe {
+  border-radius: 14px;
+  margin-top: 0.7em;
+  box-shadow: 0 5px 33px #fa344759;
+}
+
+ul.tips-list {
+  padding-left: 1.3em;
+  margin: 0 0 0.6em 0;
+}
+ul.tips-list li {
+  margin: 0.25em 0 0.24em 0;
+  font-size: 1.07em;
+  color: #faabb8;
+  text-shadow: 0 0 3px #fa344768;
+}
+#taskList {
+  margin-top: 0.45em;
+}
+#taskList li {
+  background: #2a1a1e;
+  padding: 0.45em 1.1em;
+  margin: 0.18em 0;
+  border-radius: 4.5px;
+  color: #ec7676;
+  font-weight: 500;
+  box-shadow: 0 0 7px #fa34473f;
+  transition: background .13s;
+}
+#taskList li:hover { background: #37223c; }
+
+.motivational-text {
+  min-height: 67px;
+  margin: 0.5em 0 0.69em 0;
+  font-size: 1.18em;
+  color: #fff5fc;
+  text-align: center;
+  letter-spacing: 0.6px;
+  text-shadow: 0 0 10px #fa344793,0 0 35px #fa34479c,0 0 7px #821010b2;
+  padding: 0.8em 0.3em 0.8em 0.3em;
+}
+.motivation-controls { display: flex; justify-content: center; gap: 1em; margin-bottom: 0.1em;}
+.small-text { font-size: 0.93em; color: #fa8a9b; margin: 0.16em 0 0 0; text-align: center;}
+
+@media (max-width: 700px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .card { min-width: 100%; }
+}
